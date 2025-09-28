@@ -1,0 +1,20 @@
+/* Simplified Bulma Carousel */
+.carousel {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.carousel-container {
+  position: relative;
+  width: 100%;
+}
+
+.carousel-item {
+  display: none;
+  width: 100%;
+}
+
+.carousel-item.is-active {
+  display: block;
+}

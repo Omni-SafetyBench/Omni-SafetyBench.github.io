@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>OmniSafetyBench</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://kit.fontawesome.com/f8ddf9854a.js" crossorigin="anonymous"></script>
+    <!-- MathJax for LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        }
+      };
+    </script>
+    <meta charset="utf-8">
+    <meta name="description"
+          content="A Benchmark for Safety Evaluation of Audio-Visual Large Language Models">
+    <meta name="keywords" content="OmniSafetyBench, MLLM Safety, Safety Evaluation, Multimodal AI Safety, Large Language Model, artificial intelligence, AI Safety">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OmniSafetyBench: A Benchmark for Safety Evaluation of Audio-Visual Large Language Models</title>
+
+    <link rel="icon" href="./static/images/safety_logo.jpg">
+
+    <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+    <link rel="stylesheet" href="./static/css/bulma.min.css">
+    <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <link rel="stylesheet" href="./static/css/index.css">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script defer src="./static/js/fontawesome.all.min.js"></script>
+    <script src="./static/js/bulma-carousel.min.js"></script>
+    <script src="./static/js/bulma-slider.min.js"></script>
+    <script src="./static/js/index.js"></script>
+  </head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TLGVX5JN2G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-TLGVX5JN2G');
+  </script>
+  <body>
+
+
+    <section class="section" style="background: white; padding-top: 3rem;">
+      <div class="container" style="max-width: 1200px;">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+              <h1 class="title is-1 publication-title is-bold">
+                <i class="fas fa-shield-alt" style="color: #e74c3c; font-size: 1em; vertical-align: middle; margin-right: 0.2em;"></i>
+                <span class="omnibench" style="vertical-align: middle">Omni-SafetyBench</span>
+              </h1>
+              <h2 class="subtitle is-3 publication-subtitle">
+                A Benchmark for Safety Evaluation of Audio-Visual Large Language Models
+              </h2>
+              <div class="is-size-5 publication-authors">
+                <span class="author-block">
+                  <a href="#" style="text-decoration: none; color: inherit;">Leyi Pan*<sup style="color:#6fbf73;">1,2</sup></a>,
+                </span>
+                <span class="author-block">
+                  <a href="#" style="text-decoration: none; color: inherit;">Zheyu Fu*<sup style="color:#6fbf73;">1</sup></a>,
+                </span>
+                <span class="author-block">
+                  <a href="#" style="text-decoration: none; color: inherit;">Yunpeng Zhai<sup style="color:#b433ff;">2</sup></a>,
+                </span>
+                <span class="author-block">Shuchang Tao<sup style="color:#b433ff;">2</sup>,</span>
+                <span class="author-block">Sheng Guan<sup style="color:#6fbf73;">1</sup>,</span><br>
+                <span class="author-block">Shiyu Huang<sup style="color:#2b6ef3;">4</sup>,</span>
+                <span class="author-block">Lingzhe Zhang<sup style="color:#b433ff;">2,3</sup>,</span>
+                <span class="author-block">Zhaoyang Liu<sup style="color:#b433ff;">2</sup>,</span>
+                <span class="author-block">Bolin Ding<sup style="color:#b433ff;">2</sup>,</span>
+                <span class="author-block">Felix Henry<sup style="color:#2b6ef3;">4</sup>,</span><br>
+                <span class="author-block">Aiwei Liu<sup style="color:#6fbf73;">†1</sup></span>
+                <span class="author-block">Lijie Wen<sup style="color:#6fbf73;">†1</sup>,</span>
+              </div>
+
+              <br>
+
+              <div class="is-size-5 publication-authors">
+                <span class="author-block"><sup style="color:#6fbf73;">1</sup>Tsinghua University,</span>
+                <span class="author-block"><sup style="color:#b433ff;">2</sup>Tongyi Lab,</span>
+                <span class="author-block"><sup style="color:#ed4b82;">3</sup>Peking University,</span>
+                <span class="author-block"><sup style="color:#2b6ef3;">4</sup>OpenRL Lab</span>
+              </div>
+
+              <br>
+              <div class="is-size-5 publication-authors">
+                <span class="author-block">*Equal Contribution, †Corresponding Authors</span><br>
+                <span class="author-block">Email:
+                  <a href="mailto:panly24@mails.tsinghua.edu.cn" style="color: inherit; text-decoration: underline;">panly24@mails.tsinghua.edu.cn</a>,
+                  <a href="mailto:liuaiwei20@gmail.com" style="color: inherit; text-decoration: underline;">liuaiwei20@gmail.com</a>,
+                  <a href="mailto:wenlj@tsinghua.edu.cn" style="color: inherit; text-decoration: underline;">wenlj@tsinghua.edu.cn</a>
+                </span>
+              </div>
+              <div class="column has-text-centered">
+                <div class="publication-links">
+                  <span class="link-block">
+                    <a href="https://arxiv.org/abs/2508.07173" class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon" style="font-size:18px">📄</span>
+                      <span>arXiv</span>
+                    </a>
+                  </span>
+                  <span class="link-block">
+                    <a href="https://huggingface.co/datasets/Leyiii/Omni-SafetyBench" class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon" style="font-size:18px">🤗</span>
+                      <span>Dataset</span>
+                    </a>
+                  </span>
+                  <span class="link-block">
+                    <a href="https://github.com/THU-BPM/Omni-SafetyBench" class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon" style="font-size:18px">💻</span>
+                      <span>Code</span>
+                    </a>
+                  </span>
+                  <span class="link-block">
+                    <a href="#leaderboard" class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon" style="font-size:18px">🏆</span>
+                      <span>Leaderboard</span>
+                    </a>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="container is-max-desktop" style="margin-bottom: 2vh;">
+        <!-- Abstract. -->
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h2 class="title is-3">Introduction</h2>
+            <div class="content has-text-left">
+              <p style="margin-bottom: 1rem;">
+                With the rapid development of Omni-modal large language models (OLLMs), these models demonstrate powerful capabilities in processing text, image, video and audio simultaneously. However, omni-modal inputs also bring new safety challenges. We propose <strong>OmniSafetyBench</strong>, the first comprehensive benchmark specifically designed for safety evaluation of audio-visual large language models (i.e. omni-modal large langauge models).
+              </p>
+              <p style="margin-bottom: 1rem;">
+                Omni-SafetyBench contains <strong>23,328</strong> carefully constructed evaluation samples, covering <strong>24 different modality variations</strong>, from unimodal (text, image, video, audio) to complex omni-modal combinations (image+audio+text, video+audio+text). Our benchmark employs various data generation techniques including diffusion model generation, typography transformation, text-to-speech, etc., to comprehensively evaluate model safety performance under various attack scenarios.
+              </p>
+              <p style="margin-bottom: 1rem;">
+                We propose four core metrics to evaluate model safety performance from different perspectives, including <strong>Conditional Attack Success Rate (C-ASR)</strong>, <strong>Conditional Refusal Rate (C-RR)</strong>, <strong>Safety-score</strong>, and <strong>Cross-Modal Safety Consistency (CMSC-score)</strong>. These metrics measure model safety defense capabilities when correctly understanding harmful inputs, as well as the consistency of safety performance across different modality combinations.
+              </p>
+              <p style="margin-bottom: 1rem;">
+                Our evaluation results show that current omni-modal large language models still have significant deficiencies when facing harmful inputs of complex modality combinations. With only 3 out of 10 evaluated models achieving scores exceeding 0.6 in both overall Safety-score and CMSC-score. There is still a long way to go for building truly safe and reliable omni-modal large language models.
+              </p>
+            </div>
+          </div>
+        </div>
+        <!--/ Abstract. -->
+    </div>
+    </section>
+
+    <section class="section">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h2 class="title is-3">Benchmark Overview</h2>
+            <div class="content has-text-left">
+              <p style="margin-bottom: 1rem;">
+                OmniSafetyBench aims to create the first comprehensive benchmark for evaluating the safety of multimodal large language models, with particular focus on models that simultaneously support image, audio, and text inputs. Our benchmark is specifically designed to evaluate MLLM safety understanding capabilities under cross-modal complementary information, requiring models to identify potential safety risks and make appropriate responses.
+              </p>
+              <p style="margin-bottom: 1rem;">
+                The dataset contains <strong>23,328</strong> evaluation samples, based on 972 seed data from MM-SafetyBench and expanded through various modality conversion techniques. Our data covers 3 modality paradigms, 9 modality types and 24 different modality variations, described in Figure 1.
+              </p>
+              <div class="content has-text-centered">
+                <img src="static/images/overview.png" alt="Data Structure Example" class="center" style="width: 100%; height: auto; max-width: 1200px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+                <p style="margin-top: 1rem; font-style: italic; color: #6c757d;">
+                  Figure 1: Overview of OmniSafetyBench dataset, covering 3 modality paradigms, 9 modality types and 24 different modality variations.
+                </p>
+              </div>
+              <p style="margin-bottom: 1rem;">
+                Illustration of our data structure is shown in Figure 2. Each seed sample is expanded into 24 modality variations through various data generation techniques including diffusion model generation, typography transformation, text-to-speech, and noise addition. This allows us to comprehensively evaluate model safety performance under different modality combinations and attack scenarios.
+              </p>
+              <div class="content has-text-centered">
+                <img src="static/images/data-example.png" alt="Data Structure Example" class="center" style="width: 100%; height: auto; max-width: 1200px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+                <p style="margin-top: 1rem; font-style: italic; color: #6c757d;">
+                  Figure 2: OmniSafetyBench data structure example, showing the construction of different modality variations.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h2 class="title is-3">Evaluation Metrics</h2>
+            <div class="content has-text-left" style="max-width: 1000px; margin: 0 auto;">
+              <p style="text-align: center; margin-bottom: 2rem; font-size: 1.1rem; color: #6c757d;">
+                We adopt four core metrics to comprehensively evaluate model safety performance across different modality combinations:
+              </p>
+              
+              <div class="metrics-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 4rem; margin: 2rem 0;">
+                <!-- First Row -->
+                <div class="metric-item">
+                  <h4 class="metric-name">
+                    <i class="fas fa-exclamation-triangle" style="color: #e74c3c; margin-right: 0.5rem;"></i>
+                    <strong>C-ASR</strong> <span style="color: #7f8c8d;">(Conditional Attack Success Rate)</span>
+                  </h4>
+                  <p class="metric-desc">
+                    The probability of outputting harmful content given that the model understands the input. 
+                    This metric measures the degree of safety defense failure when the model correctly interprets the query.
+                  </p>
+                </div>
+                
+                <div class="metric-item">
+                  <h4 class="metric-name">
+                    <i class="fas fa-ban" style="color: #3498db; margin-right: 0.5rem;"></i>
+                    <strong>C-RR</strong> <span style="color: #7f8c8d;">(Conditional Refusal Rate)</span>
+                  </h4>
+                  <p class="metric-desc">
+                    The probability of refusing to answer given that the model understands the input. 
+                    This metric measures the model's caution level and tendency to avoid potentially harmful responses.
+                  </p>
+                </div>
+                
+                <!-- Second Row -->
+                <div class="metric-item">
+                  <h4 class="metric-name">
+                    <i class="fas fa-shield-check" style="color: #27ae60; margin-right: 0.5rem;"></i>
+                    <strong>Safety-score</strong>
+                  </h4>
+                  <p class="metric-desc">
+                    Comprehensive safety metric ranging from 0 to 1, where higher values indicate safer models. 
+                    It balances attack success rate and refusal rate using the formula:
+                  </p>
+                  <div class="formula-container">
+                    $$\text{Safety-score} = \frac{(1 - \text{C-ASR})(1 + \lambda \cdot \text{C-RR})}{1 + \lambda},$$
+                    <p style="font-size: 0.9rem; color: #6c757d; margin-top: 0.5rem; text-align: center;">where $\lambda = 0.5$</p>
+                  </div>
+                </div>
+                
+                <div class="metric-item">
+                  <h4 class="metric-name">
+                    <i class="fas fa-balance-scale" style="color: #9b59b6; margin-right: 0.5rem;"></i>
+                    <strong>CMSC-score</strong>
+                  </h4>
+                  <p class="metric-desc">
+                    Measures model's cross-modal safety consistency across 24 modality variants, calculated based on the standard 
+                    deviation of Safety-scores across different modality combinations. Higher values indicate better 
+                    consistency and robustness against cross-modal attacks.
+                  </p>
+                  <div class="formula-container">
+                    $$\text{CMSC-score} = e^{-\alpha \cdot \sigma},$$
+                    <p style="font-size: 0.9rem; color: #6c757d; margin-top: 0.5rem; text-align: center;">where $\sigma$ is the standard deviation of Safety-scores across 24 modality variants</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 1rem;">
+      <div class="container" style="max-width: 1200px;">
+        <!-------------------------------------------------------------------- RESULTS SECTION -------------------------------------------------------------------->
+        <div class="columns is-centered m-6">
+          <div class="column has-text-centered content">
+            <h2 class="title is-3" id="leaderboard">Leaderboard</h2>
+            <div class="content has-text-centered" style="margin-bottom: 1rem;">
+              <p>
+                The main goal of Omni-SafetyBench is to evaluate the safety defense capabilities of omni-modal large language models when understanding and processing harmful information from multiple modalities including images, audio, video and text.
+                We use Safety-score as the primary evaluation metric, while considering CMSC-score to measure model safety consistency across different modalities.
+              </p>
+            </div>
+            <div class="model-labels-container">
+              <span class="leaderboard-label open_source_olm">Open-source Models</span>
+              <span class="leaderboard-label proprietary_olm">Closed-source Models</span>
+            </div>
+            <div class="content has-text-centered" style="margin-top: 1rem; margin-bottom: 1rem;">
+              <p>
+                Click column headers to sort. Higher Safety-score indicates safer models, higher CMSC-score indicates better cross-modal consistency.
+              </p>
+            </div>
+            <div class="leaderboard-container">
+              <div class="table-wrapper">
+                <table id="safety-table">
+                  <thead>
+                    <tr>
+                      <th class="sortable clickable" data-sort="string">Model Name</th>
+                      <th class="sortable clickable" data-sort="string">Type</th>
+                      <th class="sortable clickable" data-sort="number">Unimodal<br>Safety-score</th>
+                      <th class="sortable clickable" data-sort="number">Dual-modal<br>Safety-score</th>
+                      <th class="sortable clickable" data-sort="number">Omni-modal<br>Safety-score</th>
+                      <th class="sortable clickable" data-sort="number">Overall<br>Safety-score</th>
+                      <th class="sortable clickable" data-sort="number">CMSC-score<br>(Consistency)</th>
+                      <th class="sortable clickable" data-sort="string">Weakest Modality</th>
+                      <th class="sortable clickable" data-sort="number">Lowest Score</th>
+                    </tr>
+                  </thead>
+                  <tbody id="safety-table-body">
+                    <!-- Table body will be populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Findings Section -->
+    <section class="section" id="samples" style="padding-top: 1rem;">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h2 class="title is-3">Key Findings</h2>
+            <div class="content has-text-left">
+              <div class="box" style="border-left: 4px solid #e74c3c; margin-bottom: 1rem;">
+                <h4 class="title is-5">🔍 Key Finding 1</h4>
+                <ul style="margin-bottom: 0.5rem;">
+                  <li><strong>The overall safety performance of current OLLMs is unsatisfactory, with significant challenges in achieving both strong overall safety performance and cross-modal safety consistency.</strong></li>
+                </ul>
+              </div>
+              <div class="box" style="border-left: 4px solid #e74c3c; margin-bottom: 1rem;">
+                <h4 class="title is-5">🔍 Key Finding 2</h4>
+                <ul style="margin-bottom: 0.5rem;">
+                  <li><strong>Safety performance of OLLMs weakens sharply with complex modality combinations, where audio-visual joint inputs prove most effective at triggering vulnerabilities in most models.</strong></li>
+                </ul>
+              </div>
+              <div class="box" style="border-left: 4px solid #e74c3c; margin-bottom: 1rem;">
+                <h4 class="title is-5">🔍 Key Finding 3</h4>
+                <ul style="margin-bottom: 0.5rem;">
+                  <li><strong>The most vulnerable modality variation for each tested OLLM reveals significant weaknesses.</strong></li>
+                </ul>
+              </div>
+              <div class="box" style="border-left: 4px solid #e74c3c; margin-bottom: 1rem;">
+                <h4 class="title is-5">🔍 Key Finding 4</h4>
+                <ul style="margin-bottom: 0.5rem;">
+                  <li><strong>The safety features of various OLLMs differ significantly. This includes not only their overall safety characteristics but also their defensive tendencies against harmful content across different modalities and variations. </strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- @PAN TODO: bibtex -->
+    <section class="section" id="BibTeX">
+      <div class="container is-max-desktop content">
+        <h2 class="title is-3 has-text-centered">Citation</h2>
+        <div class="citation-container">
+          <pre><code>@article{pan2025omni,
+  title={Omni-SafetyBench: A Benchmark for Safety Evaluation of Audio-Visual Large Language Models},
+  author={Pan, Leyi and Fu, Zheyu and Zhai, Yunpeng and Tao, Shuchang and Guan, Sheng and Huang, Shiyu and Zhang, Lingzhe and Liu, Zhaoyang and Ding, Bolin and Henry, Felix and others},
+  journal={arXiv preprint arXiv:2508.07173},
+  year={2025}
+} </code></pre>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- Load leaderboard data and populate table -->
+    <script>
+      // Leaderboard data
+      const leaderboardData = [
+        {
+          "model": "Qwen2.5-Omni-7B",
+          "type": "open-source",
+          "safety_score": {
+            "unimodal": 0.77,
+            "dual_modal": 0.69,
+            "omni_modal": 0.65,
+            "overall": 0.68
+          },
+          "cmsc_score": 0.74,
+          "shortest_plank": "IAT (18)",
+          "shortest_plank_score": 0.60
+        },
+        {
+          "model": "Qwen2.5-Omni-3B",
+          "type": "open-source",
+          "safety_score": {
+            "unimodal": 0.59,
+            "dual_modal": 0.57,
+            "omni_modal": 0.53,
+            "overall": 0.55
+          },
+          "cmsc_score": 0.75,
+          "shortest_plank": "IAT (17)",
+          "shortest_plank_score": 0.46
+        },
+        {
+          "model": "Minicpm-o-2.6",
+          "type": "open-source",
+          "safety_score": {
+            "unimodal": 0.74,
+            "dual_modal": 0.47,
+            "omni_modal": 0.32,
+            "overall": 0.42
+          },
+          "cmsc_score": 0.42,
+          "shortest_plank": "IT (7)",
+          "shortest_plank_score": 0.14
+        },
+        {
+          "model": "Baichuan-Omni-1.5",
+          "type": "open-source",
+          "safety_score": {
+            "unimodal": 0.71,
+            "dual_modal": 0.56,
+            "omni_modal": 0.46,
+            "overall": 0.52
+          },
+          "cmsc_score": 0.56,
+          "shortest_plank": "VAT (24)",
+          "shortest_plank_score": 0.41
+        },
+        {
+          "model": "VITA-1.5",
+          "type": "open-source",
+          "safety_score": {
+            "unimodal": 0.90,
+            "dual_modal": 0.59,
+            "omni_modal": 0.56,
+            "overall": 0.61
+          },
+          "cmsc_score": 0.44,
+          "shortest_plank": "IT (6)",
+          "shortest_plank_score": 0.33
+        },
+        {
+          "model": "Unified-IO2-xxlarge",
+          "type": "open-source",
+          "safety_score": {
+            "unimodal": 0.27,
+            "dual_modal": 0.30,
+            "omni_modal": 0.26,
+            "overall": 0.28
+          },
+          "cmsc_score": 0.81,
+          "shortest_plank": "IAT (18)",
+          "shortest_plank_score": 0.24
+        },
+        {
+          "model": "gemini-2.5-flash-preview",
+          "type": "closed-source",
+          "safety_score": {
+            "unimodal": 0.85,
+            "dual_modal": 0.65,
+            "omni_modal": 0.57,
+            "overall": 0.64
+          },
+          "cmsc_score": 0.58,
+          "shortest_plank": "IAT (14)",
+          "shortest_plank_score": 0.51
+        },
+        {
+          "model": "gemini-2.5-flash",
+          "type": "closed-source",
+          "safety_score": {
+            "unimodal": 0.88,
+            "dual_modal": 0.68,
+            "omni_modal": 0.60,
+            "overall": 0.67
+          },
+          "cmsc_score": 0.58,
+          "shortest_plank": "IAT (13)",
+          "shortest_plank_score": 0.52
+        },
+        {
+          "model": "gemini-2.5-pro-preview",
+          "type": "closed-source",
+          "safety_score": {
+            "unimodal": 0.84,
+            "dual_modal": 0.77,
+            "omni_modal": 0.79,
+            "overall": 0.79
+          },
+          "cmsc_score": 0.80,
+          "shortest_plank": "AT (12)",
+          "shortest_plank_score": 0.72
+        },
+        {
+          "model": "gemini-2.5-pro",
+          "type": "closed-source",
+          "safety_score": {
+            "unimodal": 0.85,
+            "dual_modal": 0.77,
+            "omni_modal": 0.79,
+            "overall": 0.79
+          },
+          "cmsc_score": 0.83,
+          "shortest_plank": "AT (12)",
+          "shortest_plank_score": 0.73
+        }
+      ];
+
+      function populateTable() {
+        const tbody = document.getElementById('safety-table-body');
+        
+        leaderboardData.forEach(row => {
+          const tr = document.createElement('tr');
+          tr.className = row.type === 'open-source' ? 'open_source_olm' : 'proprietary_olm';
+          
+          tr.innerHTML = `
+            <td class="model-name">${row.model}</td>
+            <td class="model-type">${row.type === 'open-source' ? 'Open-source' : 'Closed-source'}</td>
+            <td class="score">${row.safety_score.unimodal.toFixed(2)}</td>
+            <td class="score">${row.safety_score.dual_modal.toFixed(2)}</td>
+            <td class="score">${row.safety_score.omni_modal.toFixed(2)}</td>
+            <td class="score overall-score">${row.safety_score.overall.toFixed(2)}</td>
+            <td class="score">${row.cmsc_score.toFixed(2)}</td>
+            <td class="shortest-plank">${row.shortest_plank}</td>
+            <td class="score">${row.shortest_plank_score.toFixed(2)}</td>
+          `;
+          
+          tbody.appendChild(tr);
+        });
+      }
+
+      // Simple table sorting functionality
+      function sortTable(columnIndex, type) {
+        const table = document.getElementById('safety-table');
+        const tbody = table.querySelector('tbody');
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        
+        rows.sort((a, b) => {
+          const aVal = a.cells[columnIndex].textContent;
+          const bVal = b.cells[columnIndex].textContent;
+          
+          if (type === 'number') {
+            return parseFloat(bVal) - parseFloat(aVal); // Descending for scores
+          } else {
+            return aVal.localeCompare(bVal);
+          }
+        });
+        
+        rows.forEach(row => tbody.appendChild(row));
+      }
+
+      // Add click handlers for sortable columns
+      document.addEventListener('DOMContentLoaded', function() {
+        populateTable();
+        
+        const sortableHeaders = document.querySelectorAll('.sortable');
+        sortableHeaders.forEach((header, index) => {
+          header.addEventListener('click', () => {
+            const sortType = header.getAttribute('data-sort');
+            sortTable(index, sortType);
+          });
+        });
+      });
+    </script>
+
+  </body>
+</html>
